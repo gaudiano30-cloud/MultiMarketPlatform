@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Sign out</h2>
+<p class="intro">Do you want to end your session? You can sign in again with your password and OTP.</p>
+<form method="post" action="{{ url_for('auth.logout') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="button primary">Confirm sign out</button>
+</form>
+<p class="small"><a href="/">Back to the dashboard</a></p>
+{% endblock %}

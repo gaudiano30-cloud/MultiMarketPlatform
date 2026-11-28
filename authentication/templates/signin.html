@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Sign in</h2>
+<p class="intro">First factor: enter your username and password.</p>
+<form method="post" action="{{ url_for('auth.signin') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="username">Username</label>
+  <input id="username" name="username" type="text" autocomplete="username" required maxlength="32" autofocus>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit" class="button primary">Continue to OTP verification</button>
+</form>
+<p class="small">Do not have an account? <a href="{{ url_for('auth.signup') }}">Sign up</a></p>
+{% endblock %}
