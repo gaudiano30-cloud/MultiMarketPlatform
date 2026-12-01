@@ -64,6 +64,7 @@ DEFAULT_GEOGRAPHY = {"exchange": "Market", "city": "",
 
 
 MARKETS = repository.list_markets()
+MARKETS = MARKETS[MARKETS["asset_class"] != "derivative"]
 
 GEOGRAPHY = {
     row.market_code: {
@@ -210,7 +211,7 @@ def header() -> html.Div:
 
 def asset_class_sidebar() -> list:
     """Default navigation: the asset classes of the catalogue."""
-    options = [{"label": label, "value": key} for key, label in ASSET_LABELS.items()]
+    options = [{"label": label, "value": key} for key, label in ASSET_LABELS.items() if key != "derivative"]
     return [
         html.Div("NAVIGATION", className="mfe-sidebar-eyebrow"),
         html.H2("Asset classes", className="mfe-sidebar-title"),
@@ -1822,12 +1823,7 @@ def build_tab_content(tab, ticker, period, frequency, data_source, market_code):
         histogram.update_traces(marker_color=style.COLORS["blue"])
 
         blocks = list(warnings)
-        # Shape of the distribution: the two numbers a standard deviation
-        # alone cannot show.
-        blocks.append(_panel("Distribution shape", _tiles({
-            "Skewness": metrics.skewness(returns),
-            "Excess kurtosis": metrics.excess_kurtosis(returns),
-            "Observations": len(returns)})))
+       
         blocks.append(_chart(change_label, bars, "Changes", show_legend=False, rangeslider=True))
         # Cumulative growth only where the series is an investment path:
         # compounding a quote change or a yield would mean nothing.
