@@ -602,8 +602,7 @@ def update_regions(asset_class, navigation):
 def update_market_options(asset_class, region, _back_clicks):
     frame = filtered_markets(asset_class, region)
     options = [
-        {"label": geography_of(row.market_code)["exchange"] +
-         " — " + row.label, "value": row.market_code}
+        {"label": geography_of(row.market_code)["exchange"], "value": row.market_code}
         for row in frame.itertuples()
     ]
     # Do not open a market automatically: let the visitor select the
