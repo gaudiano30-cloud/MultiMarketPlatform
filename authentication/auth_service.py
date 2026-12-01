@@ -47,9 +47,9 @@ class AuthService:
             raise AuthError(
                 "Username must contain 3 to 32 characters: letters, numbers, periods, underscores or hyphens.")
         if (
-            not isinstance(password, str) or len(password) < 12 or len(password) > 128
+            not isinstance(password, str) or len(password) < 8 or len(password) > 128
         ):
-            raise AuthError("Invalid password: use 12 to 128 characters.")
+            raise AuthError("Invalid password: use 8 to 128 characters.")
 
         secret = otp_manager.create_secret()
         # database
