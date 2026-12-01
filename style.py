@@ -42,8 +42,8 @@ SERIES = [
     "#8CA9D1",
 ]
 
-FONT_STACK = "'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif"
-MONO_STACK = "'IBM Plex Mono', 'Consolas', monospace"
+FONT_STACK = "'IBM Plex Sans', sans-serif"
+MONO_STACK = FONT_STACK
 
 
 # ---------------------------------------------------------------------------
