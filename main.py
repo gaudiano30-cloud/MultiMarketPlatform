@@ -670,9 +670,9 @@ def draw_map(asset_class, region):
     # Without markers there is nothing to click: hide the whole card and
     # leave the region and market menus as the only way in.
     card_style = {"display": "block"} if records else {"display": "none"}
-    message = "Click a marker to open the market." if records else ""
+    
 
-    return style.style_map(figure, region), message, card_style
+    return style.style_map(figure, region), "", card_style
 
 
 @callback(
