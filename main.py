@@ -429,6 +429,11 @@ def serve_layout():
                 ),
             ],
         ),
+        theme={
+            "fontFamily": style.FONT_STACK,
+            "fontFamilyMonospace": style.MONO_STACK,
+            "headings": {"fontFamily": style.FONT_STACK},
+        },
         forceColorScheme="dark",
     )
 
