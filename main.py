@@ -902,7 +902,7 @@ def instrument_options(instruments, starred) -> list:
     stars = set(starred or [])
     return [
         {"label": (f"{STAR_ON} " if row.ticker in stars else "")
-         + f"{'[Index] ' if row.is_benchmark else ''}{row.name}",
+         + f"{'[Index] ' if row.is_benchmark else ''}{row.name} ({row.ticker})",
          "value": row.ticker}
         for row in instruments.itertuples()
     ]
